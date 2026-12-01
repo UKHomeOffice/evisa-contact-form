@@ -1,0 +1,30 @@
+{
+  "verbose": true,
+  "clearMocks": true,
+  "testMatch": ["<rootDir>/test/_unit/**/*.spec.js"],
+  "collectCoverage": true,
+  "collectCoverageFrom": [
+    "**/*.js",
+    "!**/node_modules/**",
+    "!**/coverage/**",
+    "!config.js",
+    "!**/public/js/*.js",
+    "!apps/**/fields/*.js",
+    "!apps/**/index.js",
+    "!apps/**/sections/summary-data-sections.js",
+    "!test/**/*.js",
+    "!server.js",
+    "!dev/examples/**",
+    "!bin/**"
+  ],
+  "coverageDirectory": "./coverage",
+  "coverageReporters": ["text", "lcov", "html"],
+  "coverageThreshold": {
+    "global": {
+      "branches": 80,
+      "functions": 80,
+      "lines": 80,
+      "statements": 80
+    }
+  }
+}
