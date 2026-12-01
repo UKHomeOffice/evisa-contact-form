@@ -1,6 +1,7 @@
 {
   "verbose": true,
   "clearMocks": true,
+  "testEnvironment": "jsdom",
   "testMatch": ["<rootDir>/test/_unit/**/*.spec.js"],
   "collectCoverage": true,
   "collectCoverageFrom": [
