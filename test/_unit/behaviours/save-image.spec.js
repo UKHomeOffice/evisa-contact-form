@@ -388,6 +388,7 @@ describe('SaveImage behaviour', () => {
 
       expect(next).toHaveBeenCalled();
       expect(superSaveValuesSpy).toHaveBeenCalled();
+      superSaveValuesSpy.mockRestore();
     });
 
     it('should extract only necessary file properties for ImageUpload', async () => {
@@ -410,6 +411,26 @@ describe('SaveImage behaviour', () => {
         data: Buffer.from('content'),
         mimetype: 'application/pdf'
       });
+    });
+
+    it('should handle falsy response (no existing uploaded images) from sessionModel.get', async () => {
+      req.sessionModel.get.mockReturnValue(null);
+      req.files[fieldName] = {
+        name: 'document.pdf',
+        data: Buffer.from('content'),
+        mimetype: 'application/pdf'
+      };
+
+      await saveImageInstance.saveValues(req, res, next);
+
+      expect(ImageUpload).toHaveBeenCalled();
+      expect(req.sessionModel.set).toHaveBeenCalledWith(
+        SESSION.IMAGES_UPLOADED,
+        expect.arrayContaining([expect.objectContaining({
+          id: 'generated-id-123'
+        })])
+      );
+      expect(res.redirect).toHaveBeenCalledWith('/contact-form/upload');
     });
   });
 
