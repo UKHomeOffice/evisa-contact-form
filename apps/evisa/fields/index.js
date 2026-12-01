@@ -7,18 +7,18 @@
 // A = any alphabetical character [a-z] (upper or lowercase)
 // X = the letter 'X' or any number [0-9]
 // n = any number [0-9]
-const BRPValidator = { type: 'regex', arguments: /^r[a-z](\d|X)\d{6}$/i };
+const BRPValidator = { type: 'regex', arguments: /^r[a-z]([\dX])\d{6}$/i };
 
 // Unique Reference Number validator
 // URN number format: 1111-2222-3333-4444 with dash - or slash / group separators
-const URNValidator = { type: 'regex', arguments: /^(\d{4}[-\/]){3}\d{4}$/ };
+const URNValidator = { type: 'regex', arguments: /^(\d{4}[-/]){3}\d{4}$/ };
 
 // Passport number validator
 const PassportValidator = { type: 'regex', arguments: /^[a-z0-9]{9,10}$/i };
 
 // Invalid Characters validator [ ] < > / |
 function invalidCharactersValidator(value) {
-  return value.match( /^[^\[\]\|\/<>]+$/ );
+  return value.match( /^[^[\]|/<>]+$/ );
 }
 
 module.exports = {

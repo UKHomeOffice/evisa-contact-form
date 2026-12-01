@@ -8,15 +8,15 @@ const { SESSION, MAX_FILE_UPLOADS } = require('../constants');
 
 const uploadsInfo = session => {
   const sessionImages = session.get(SESSION.IMAGES_UPLOADED);
-  const uploadCount = sessionImages && sessionImages.length ? sessionImages.length : 0;
+  const uploadCount = sessionImages?.length ? sessionImages.length : 0;
   const atLimit = sessionImages && sessionImages.length >= MAX_FILE_UPLOADS;
   return { uploadCount, atLimit };
 };
 
 
-module.exports = fieldName => superclass => class extends superclass {
+const saveImage = fieldName => superclass => class extends superclass {
   process(req) {
-    if (req.files && req.files[fieldName]) {
+    if (req.files?.[fieldName]) {
       const filename = req.files[fieldName].name;
       req.form.values[fieldName] = filename;
       req.log('info', `Attempting upload: ${filename}`);
@@ -45,7 +45,7 @@ module.exports = fieldName => superclass => class extends superclass {
       }
 
       // At uploads limit?
-      const { atLimit } = uploadsInfo(req.sessionModel);
+      const {atLimit} = uploadsInfo(req.sessionModel);
       if (atLimit) {
         return validationErrorFn('tooMany', [MAX_FILE_UPLOADS]);
       }
@@ -93,11 +93,14 @@ module.exports = fieldName => superclass => class extends superclass {
   }
 
   locals(req, res) {
-    const { uploadCount, atLimit } = uploadsInfo(req.sessionModel);
-    return { ...super.locals(req, res), ...{
+    const {uploadCount, atLimit} = uploadsInfo(req.sessionModel);
+    return {
+      ...super.locals(req, res),
       uploadCount,
       maxUploads: MAX_FILE_UPLOADS,
       noMoreUploads: atLimit
-    }};
+
+    };
   }
 };
+module.exports = saveImage;
