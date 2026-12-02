@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const uploadStatusHandler = (status, errorType) => {
     const uploadGroup = document.getElementById('file-upload-group');
-    const uploadErrorMsgs = uploadGroup.querySelectorAll('.govuk-error-message');
+    const uploadErrorMsgs = uploadGroup?.querySelectorAll('.govuk-error-message');
     switch (status) {
       case 'ready':
         if (uploadGroup) {
@@ -35,9 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
           uploadGroup.classList.add('govuk-form-group--error');
           document.getElementById(`file-selector-error-${errorType}`).classList.remove('govuk-!-display-none');
         }
-        break;
-
-      default:
         break;
     }
   };
