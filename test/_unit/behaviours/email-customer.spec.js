@@ -1,14 +1,12 @@
 'use strict';
 
-let mockLoggerInstance;
-jest.mock('hof/lib/logger', () => {
-  return jest.fn(() => {
-    mockLoggerInstance = {
-      error: jest.fn()
-    };
-    return mockLoggerInstance;
-  });
-});
+jest.mock('hof/lib/logger');
+const loggerFactory = require('hof/lib/logger');
+const mockLogger = {
+  error: jest.fn(),
+  info: jest.fn()
+};
+loggerFactory.mockReturnValue(mockLogger);
 
 const EmailCustomer = require('../../../apps/evisa/behaviours/email-customer');
 const { SESSION } = require('../../../apps/evisa/constants');
@@ -124,7 +122,7 @@ describe('EmailCustomer Behaviour', () => {
 
       expect(emailerMock.sendCustomerEmail).not.toHaveBeenCalled();
       expect(next).not.toHaveBeenCalled();
-      expect(mockLoggerInstance.error).toHaveBeenCalledWith(expect.any(String));
+      expect(mockLogger.error).toHaveBeenCalledWith(expect.any(String));
     });
 
     it('should handle email sending errors and pass error to next', async () => {

@@ -1,15 +1,12 @@
 'use strict';
 
-let mockLoggerInstance;
-jest.mock('hof/lib/logger', () => {
-  return jest.fn(() => {
-    mockLoggerInstance = {
-      error: jest.fn(),
-      info: jest.fn()
-    };
-    return mockLoggerInstance;
-  });
-});
+jest.mock('hof/lib/logger');
+const loggerFactory = require('hof/lib/logger');
+const mockLogger = {
+  error: jest.fn(),
+  info: jest.fn()
+};
+loggerFactory.mockReturnValue(mockLogger);
 
 let mockNotifyClientInstance;
 jest.mock('notifications-node-client', () => {
@@ -55,42 +52,42 @@ describe('Emailer behaviour', () => {
       const invalidConfig = { ...emailConfig, notifyApiKey: undefined };
 
       expect(() => new Emailer(invalidConfig)).toThrow(/notifyApiKey is not defined/);
-      expect(mockLoggerInstance.error).toHaveBeenCalledWith(expect.any(String));
+      expect(mockLogger.error).toHaveBeenCalledWith(expect.any(String));
     });
 
     it('should throw error when caseworkerTemplateId is missing', () => {
       const invalidConfig = { ...emailConfig, caseworkerTemplateId: undefined };
 
       expect(() => new Emailer(invalidConfig)).toThrow(/caseworkerTemplateId is not defined/);
-      expect(mockLoggerInstance.error).toHaveBeenCalledWith(expect.any(String));
+      expect(mockLogger.error).toHaveBeenCalledWith(expect.any(String));
     });
 
     it('should throw error when caseworkerEmail is missing', () => {
       const invalidConfig = { ...emailConfig, caseworkerEmail: undefined };
 
       expect(() => new Emailer(invalidConfig)).toThrow(/caseworkerEmail is not defined/);
-      expect(mockLoggerInstance.error).toHaveBeenCalledWith(expect.any(String));
+      expect(mockLogger.error).toHaveBeenCalledWith(expect.any(String));
     });
 
     it('should throw error when caseworkerEmailReplyToId is missing', () => {
       const invalidConfig = { ...emailConfig, caseworkerEmailReplyToId: undefined };
 
       expect(() => new Emailer(invalidConfig)).toThrow(/caseworkerEmailReplyToId is not defined/);
-      expect(mockLoggerInstance.error).toHaveBeenCalledWith(expect.any(String));
+      expect(mockLogger.error).toHaveBeenCalledWith(expect.any(String));
     });
 
     it('should throw error when customerTemplateId is missing', () => {
       const invalidConfig = { ...emailConfig, customerTemplateId: undefined };
 
       expect(() => new Emailer(invalidConfig)).toThrow(/customerTemplateId is not defined/);
-      expect(mockLoggerInstance.error).toHaveBeenCalledWith(expect.any(String));
+      expect(mockLogger.error).toHaveBeenCalledWith(expect.any(String));
     });
 
     it('should throw error when customerEmailReplyToId is missing', () => {
       const invalidConfig = { ...emailConfig, customerEmailReplyToId: undefined };
 
       expect(() => new Emailer(invalidConfig)).toThrow(/customerEmailReplyToId is not defined/);
-      expect(mockLoggerInstance.error).toHaveBeenCalledWith(expect.any(String));
+      expect(mockLogger.error).toHaveBeenCalledWith(expect.any(String));
     });
 
     it('should throw error when multiple properties are missing', () => {
@@ -99,7 +96,7 @@ describe('Emailer behaviour', () => {
       };
 
       expect(() => new Emailer(invalidConfig)).toThrow();
-      expect(mockLoggerInstance.error).toHaveBeenCalledWith(expect.any(String));
+      expect(mockLogger.error).toHaveBeenCalledWith(expect.any(String));
     });
   });
 
@@ -230,7 +227,7 @@ describe('Emailer behaviour', () => {
 
       await expect(emailer._sendEmail(templateId, emailAddress, personalisation, recipientType))
         .resolves.toBeUndefined();
-      expect(mockLoggerInstance.info).toHaveBeenCalledWith(logMessage);
+      expect(mockLogger.info).toHaveBeenCalledWith(logMessage);
     });
 
     it('should log \'no id\' when response has no email ID', async () => {
@@ -247,7 +244,7 @@ describe('Emailer behaviour', () => {
 
       await expect(emailer._sendEmail(templateId, emailAddress, personalisation, recipientType))
         .resolves.toBeUndefined();
-      expect(mockLoggerInstance.info).toHaveBeenCalledWith(logMessage);
+      expect(mockLogger.info).toHaveBeenCalledWith(logMessage);
     });
 
     it('should handle errors with response data', async () => {
@@ -262,7 +259,7 @@ describe('Emailer behaviour', () => {
       mockNotifyClientInstance.sendEmail.mockRejectedValue(error);
 
       await expect(emailer._sendEmail(templateId, emailAddress, personalisation, 'Test')).rejects.toThrow('API Error');
-      expect(mockLoggerInstance.error).toHaveBeenCalled();
+      expect(mockLogger.error).toHaveBeenCalled();
     });
 
     it('should handle errors without response data', async () => {

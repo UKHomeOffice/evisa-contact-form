@@ -5,7 +5,7 @@ const { SESSION, MAX_FILE_UPLOADS } = require('../../../apps/evisa/constants');
 
 jest.mock('../../../assets/js/file-upload-config', () => ({
   allowedMimeTypes: ['image/jpeg', 'image/png', 'application/pdf'],
-  maxFileSizeInBytes: 5242880 // 5MB
+  maxFileSizeInBytes: 5242880
 }));
 
 jest.mock('../../../apps/evisa/models/image-upload', () => {
