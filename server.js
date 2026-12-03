@@ -7,10 +7,8 @@ const busboy = require('busboy'); // module for parsing incoming HTML form data
 const logger = require('hof/lib/logger')({ env: config.env });
 let settings = require('./hof.settings');
 
-settings = Object.assign({}, settings, {
-  behaviours: settings.behaviours.map(require),
-  routes: settings.routes.map(require)
-});
+settings = { ...settings, behaviours: settings.behaviours.map(require),
+  routes: settings.routes.map(require)};
 
 const app = hof(settings);
 
