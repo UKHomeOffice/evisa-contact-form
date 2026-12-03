@@ -3,7 +3,7 @@
 
 const url = require('node:url');
 const Model = require('hof').model;
-const { randomUUID } = require('node:crypto')
+const { randomUUID } = require('node:crypto');
 const FormData = require('form-data');
 
 const config = require('../../../config');
