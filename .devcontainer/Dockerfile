@@ -1,4 +1,4 @@
-FROM quay.io/ukhomeofficedigital/hof-nodejs:24.22.3_1-alpine@sha256:8533bcedc2dc86aceadaa8bab422931e8a33a81504c67247392eeffec6603cd5
+FROM quay.io/ukhomeofficedigital/hof-nodejs:24.22.3_2-alpine
 
 USER root
 
