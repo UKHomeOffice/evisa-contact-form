@@ -61,7 +61,6 @@
     "qs": "^6.16.0",
     "serialize-javascript": "^7.0.5",
     "body-parser": "^2.4.0",
-    "markdown-it": "^15.0.3",
-    "tar": "^8.0.0"
+    "markdown-it": "^15.0.3"
   }
 }
