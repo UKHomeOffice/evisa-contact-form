@@ -38,19 +38,19 @@ describe('SaveImage behaviour', () => {
     superclass = class {
       constructor() {}
 
-      process(req) {
-        req.processed = true;
+      process(rq) {
+        rq.processed = true;
       }
 
-      validateField(key, req) {
+      validateField() {
         return null;
       }
 
-      saveValues(req, res, next) {
+      saveValues() {
         return next();
       }
 
-      locals(req, res) {
+      locals() {
         return {};
       }
     };
@@ -223,7 +223,7 @@ describe('SaveImage behaviour', () => {
           mimetype: 'image/jpeg',
           size: 1024
         };
-        let error = saveImageInstance.validateField(fieldName, req);
+        const error = saveImageInstance.validateField(fieldName, req);
         expect(error).toBeNull();
       });
 
@@ -233,7 +233,7 @@ describe('SaveImage behaviour', () => {
           mimetype: 'image/png',
           size: 1024
         };
-        let error = saveImageInstance.validateField(fieldName, req);
+        const error = saveImageInstance.validateField(fieldName, req);
         expect(error).toBeNull();
       });
 
@@ -243,7 +243,7 @@ describe('SaveImage behaviour', () => {
           mimetype: 'application/pdf',
           size: 1024
         };
-        let error = saveImageInstance.validateField(fieldName, req);
+        const error = saveImageInstance.validateField(fieldName, req);
         expect(error).toBeNull();
       });
     });
@@ -371,7 +371,7 @@ describe('SaveImage behaviour', () => {
 
     it('should not create ImageUpload when file object missing even with upload button', async () => {
       req.body['upload-file-button'] = true;
-      req.files = { [fieldName]: null }; 
+      req.files = { [fieldName]: null };
       req.sessionModel.get.mockReturnValue([]);
 
       await saveImageInstance.saveValues(req, res, next);
@@ -471,7 +471,7 @@ describe('SaveImage behaviour', () => {
       req.sessionModel.get.mockReturnValue([]);
       class SuperWithLocalBehaviour {
         constructor() {}
-        locals(req, res) {
+        locals() {
           return { extraData: 'from-super' };
         }
       }

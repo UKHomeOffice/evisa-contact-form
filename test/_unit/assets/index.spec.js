@@ -223,7 +223,7 @@ describe('assets/js/index.js tests', () => {
       }).not.toThrow();
     });
 
-    //...
+    // ...
     it('should not throw error when there is no uploadGroup in error state', () => {
       const unsupportedMimeType = 'application/x-msdownload';
       const file = new File(['test'], 'document.exe', { type: unsupportedMimeType });
@@ -240,11 +240,11 @@ describe('assets/js/index.js tests', () => {
     });
 
     it('should validate all allowed MIME types as valid', () => {
-      fileUploadConfig.allowedMimeTypes.forEach((mimeType) => {
+      fileUploadConfig.allowedMimeTypes.forEach(mimeType => {
         const file = new File(['test'], 'file', { type: mimeType });
         Object.defineProperty(fileSelector, 'files', {
           value: [file],
-          writable: true, 
+          writable: true,
           configurable: true
         });
 

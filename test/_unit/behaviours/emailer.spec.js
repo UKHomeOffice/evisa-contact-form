@@ -47,8 +47,6 @@ describe('Emailer behaviour', () => {
 
   describe('constructor', () => {
     it('should create an Emailer instance with valid config', () => {
-      const emailer = new Emailer(emailConfig);
-
       expect(emailer.emailConfig).toEqual(emailConfig);
       expect(emailer.notifyClient).toBeDefined();
     });
@@ -177,7 +175,7 @@ describe('Emailer behaviour', () => {
     it('should send email with all options when emailReplyToId is provided', async () => {
       const templateId = 'template-123';
       const emailAddress = 'recipient@example.com';
-      const personalisation = { 'key': 'value' };
+      const personalisation = { key: 'value' };
       const recipientType = 'Test Recipient';
       const emailReplyToId = 'reply-to-id-123';
 
@@ -200,7 +198,7 @@ describe('Emailer behaviour', () => {
     it('should send email without emailReplyToId when not provided', async () => {
       const templateId = 'template-456';
       const emailAddress = 'recipient@example.com';
-      const personalisation = { 'key': 'value' };
+      const personalisation = { key: 'value' };
       const recipientType = 'Test Recipient';
 
       mockNotifyClientInstance.sendEmail.mockResolvedValue({
@@ -221,7 +219,7 @@ describe('Emailer behaviour', () => {
     it('should log ID when response contains email ID', async () => {
       const templateId = 'template-789';
       const emailAddress = 'recipient@example.com';
-      const personalisation = { 'key': 'value' };
+      const personalisation = { key: 'value' };
       const recipientType = EMAIL.RECIPIENT_TYPE.CASEWORKER;
       const data = { id: 'unique-email-id-789' };
       const logMessage = recipientType + ' Email sent successfully: ' + data.id;
@@ -238,7 +236,7 @@ describe('Emailer behaviour', () => {
     it('should log \'no id\' when response has no email ID', async () => {
       const templateId = 'template-999';
       const emailAddress = 'recipient@example.com';
-      const personalisation = { 'key': 'value' };
+      const personalisation = { key: 'value' };
       const recipientType = EMAIL.RECIPIENT_TYPE.CUSTOMER;
       const logMessage = recipientType + ' Email sent successfully: no id';
 
@@ -255,8 +253,8 @@ describe('Emailer behaviour', () => {
     it('should handle errors with response data', async () => {
       const templateId = 'template-error-1';
       const emailAddress = 'recipient@example.com';
-      const personalisation = { 'key': 'value' };
-      
+      const personalisation = { key: 'value' };
+
       const error = new Error('API Error');
       error.response = { data: { error: 'Template not found' } };
       error.code = 'TEMPLATE_NOT_FOUND';
@@ -270,23 +268,25 @@ describe('Emailer behaviour', () => {
     it('should handle errors without response data', async () => {
       const templateId = 'template-error-2';
       const emailAddress = 'recipient@example.com';
-      const personalisation = { 'key': 'value' };
+      const personalisation = { key: 'value' };
       const error = new Error('Network error');
 
       mockNotifyClientInstance.sendEmail.mockRejectedValue(error);
 
-      await expect(emailer._sendEmail(templateId, emailAddress, personalisation, 'Test')).rejects.toThrow('Network error');
+      await expect(emailer._sendEmail(templateId, emailAddress, personalisation, 'Test'))
+        .rejects.toThrow('Network error');
     });
 
-    it('should re-throw the original error', async () => { 
+    it('should re-throw the original error', async () => {
       const templateId = 'template-error-3';
       const emailAddress = 'recipient@example.com';
-      const personalisation = { 'key': 'value' };
+      const personalisation = { key: 'value' };
       const originalError = new Error('Original error');
 
       mockNotifyClientInstance.sendEmail.mockRejectedValue(originalError);
 
-      await expect(emailer._sendEmail(templateId, emailAddress, personalisation, 'Test')).rejects.toThrow(originalError);
+      await expect(emailer._sendEmail(templateId, emailAddress, personalisation, 'Test'))
+        .rejects.toThrow(originalError);
     });
   });
 });

@@ -241,7 +241,7 @@ describe('ImageUpload model functions', () => {
 
     it('should construct correct token request', async () => {
       let capturedRequest;
-      imageUpload._request = jest.fn((req) => {
+      imageUpload._request = jest.fn(req => {
         capturedRequest = req;
         return Promise.resolve({ data: { access_token: 'token-12345' } });
       });
@@ -256,7 +256,7 @@ describe('ImageUpload model functions', () => {
 
     it('should include correct credentials in token request', async () => {
       let capturedRequest;
-      imageUpload._request = jest.fn((req) => {
+      imageUpload._request = jest.fn(req => {
         capturedRequest = req;
         return Promise.resolve({ data: { access_token: 'token-12345' } });
       });

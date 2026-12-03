@@ -36,6 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
           document.getElementById(`file-selector-error-${errorType}`).classList.remove('govuk-!-display-none');
         }
         break;
+
+      default:
+        break;
     }
   };
 

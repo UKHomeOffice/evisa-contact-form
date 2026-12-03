@@ -14,7 +14,7 @@ describe('RemoveImage behaviours', () => {
   beforeEach(() => {
     superclass = class {
       constructor() {}
-      configure(req, res, next) {
+      configure() {
         return next();
       }
     };
@@ -65,7 +65,7 @@ describe('RemoveImage behaviours', () => {
         { id: 'img-1', name: 'file1.pdf', generatedLink: 'http://example.com/file1' },
         { id: 'img-2', name: 'file2.pdf', generatedLink: 'http://example.com/file2' }
       ];
-      req.query.delete = 'img-3'; 
+      req.query.delete = 'img-3';
       req.sessionModel.get.mockReturnValue(images);
 
       removeImageInstance.configure(req, res, next);
@@ -99,10 +99,10 @@ describe('RemoveImage behaviours', () => {
     });
 
     it('should call super.configure when no delete query parameter', () => {
-      const superConfigureSpy = jest.spyOn(superclass.prototype, 'configure').mockImplementation((req, res, next) => next());
-      
-      const removeImageInstance = new (RemoveImage(superclass));
-      req.query = {}; 
+      const superConfigureSpy = jest.spyOn(superclass.prototype, 'configure');
+
+      removeImageInstance = new (RemoveImage(superclass));
+      req.query = {};
       removeImageInstance.configure(req, res, next);
 
       expect(superConfigureSpy).toHaveBeenCalledWith(req, res, next);
@@ -110,15 +110,15 @@ describe('RemoveImage behaviours', () => {
     });
 
     it('should not call super.configure when delete query parameter exists', () => {
-      const superConfigureSpy = jest.spyOn(superclass.prototype, 'configure').mockImplementation((req, res, next) => next());
-      
+      const superConfigureSpy = jest.spyOn(superclass.prototype, 'configure');
+
       req.query.delete = 'img-1';
       req.sessionModel.get.mockReturnValue([
         { id: 'img-1', name: 'file.pdf', generatedLink: 'http://example.com/file' }
       ]);
 
       removeImageInstance.configure(req, res, next);
-      
+
       expect(superConfigureSpy).not.toHaveBeenCalled();
       expect(next).not.toHaveBeenCalled();
     });

@@ -1,11 +1,10 @@
 'use strict';
 
 let mockLoggerInstance;
-const logger = require('hof/lib/logger');
 jest.mock('hof/lib/logger', () => {
   return jest.fn(() => {
     mockLoggerInstance = {
-      error: jest.fn(),
+      error: jest.fn()
     };
     return mockLoggerInstance;
   });
@@ -176,7 +175,7 @@ describe('EmailCustomer Behaviour', () => {
       req.sessionModel.get.mockImplementation(key => {
         const data = {
           ...testEmailData,
-          [SESSION.FULL_NAME]: undefined,
+          [SESSION.FULL_NAME]: undefined
         };
         return data[key];
       });

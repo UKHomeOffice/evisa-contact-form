@@ -84,7 +84,7 @@ describe('Email Caseworker Behaviour', () => {
   describe('successHandler() function', () => {
     it('should send caseworker email when continue-button is clicked', async () => {
       req.sessionModel.get.mockImplementation(key => {
-        const data = testEmailData ;
+        const data = testEmailData;
         return data[key];
       });
       await emailCaseworkerInstance.successHandler(req, res, next);
@@ -147,7 +147,7 @@ describe('Email Caseworker Behaviour', () => {
         const data = {
           ...testEmailData,
           [SESSION.BRP_NUMBER]: undefined,
-          [SESSION.URN_NUMBER]: 'URN1234567890',
+          [SESSION.URN_NUMBER]: 'URN1234567890'
         };
         return data[key];
       });
@@ -162,7 +162,7 @@ describe('Email Caseworker Behaviour', () => {
           ...testEmailData,
           [SESSION.BRP_NUMBER]: undefined,
           [SESSION.URN_NUMBER]: undefined,
-          [SESSION.PASSPORT_NUMBER]: 'PP1234567',
+          [SESSION.PASSPORT_NUMBER]: 'PP1234567'
         };
         return data[key];
       });
@@ -205,7 +205,7 @@ describe('Email Caseworker Behaviour', () => {
 
       const personalisation = emailCaseworkerInstance.getCaseworkerPersonalisation(req.sessionModel);
 
-      let keys = ['customer-name', 'customer-email', 'customer-phone', 'customer-question', 'reference-number'];
+      const keys = ['customer-name', 'customer-email', 'customer-phone', 'customer-question', 'reference-number'];
       keys.forEach(key => {
         expect(personalisation[key]).toBe('not supplied');
       });
@@ -252,7 +252,11 @@ describe('Email Caseworker Behaviour', () => {
       });
       const personalisation = emailCaseworkerInstance.getCaseworkerPersonalisation(req.sessionModel);
 
-      expect(personalisation['uploaded-files']).toBe('[file1.jpg](http://example.com/file1)\n[file2.png](http://example.com/file2)\n[file3.docx](http://example.com/file3)');
+      expect(personalisation['uploaded-files']).toBe(
+        '[file1.jpg](http://example.com/file1)\n' +
+        '[file2.png](http://example.com/file2)\n' +
+        '[file3.docx](http://example.com/file3)'
+      );
     });
   });
 });
