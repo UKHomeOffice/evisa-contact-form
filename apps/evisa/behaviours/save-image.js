@@ -1,5 +1,4 @@
 'use strict';
-/* eslint-disable max-len */
 
 const _ = require('lodash');
 const fileUploadConfig = require('../../../assets/js/file-upload-config');
@@ -29,7 +28,8 @@ const saveImage = fieldName => superclass => class extends superclass {
    *
    * @param {string} key - The key of the field to be validated.
    * @param {object} req - The request object containing the field to be validated.
-   * @return {object} A ValidationError object if the field is invalid, otherwise the result of the superclass's validateField method.
+   * @return {object} A ValidationError object if the field is invalid, otherwise
+   * the result of the superclass's validateField method.
    */
   validateField(key, req) {
     if (req.body['upload-file-button']) {

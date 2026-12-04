@@ -1,6 +1,4 @@
 'use strict';
-/* eslint-disable prefer-const */
-// Send the form data in an Email to the eVisa Caseworker
 
 const Emailer = require('./emailer.js');
 const { SESSION } = require('../constants.js');
@@ -13,7 +11,7 @@ const emailCaseworker = emailConfig => superclass => class EmailCaseworker exten
 
   async successHandler(req, res, next) {
     if (req.body['continue-button']) {
-      let personalisation = this.getCaseworkerPersonalisation(req.sessionModel);
+      const personalisation = this.getCaseworkerPersonalisation(req.sessionModel);
       try {
         await this.emailer.sendCaseworkerEmail(personalisation);
       } catch (error) {
@@ -27,13 +25,13 @@ const emailCaseworker = emailConfig => superclass => class EmailCaseworker exten
     const notSupplied = 'not supplied';
     const noneSupplied = 'none supplied';
 
-    let referenceNumber = session.get(SESSION.BRP_NUMBER) ||
+    const referenceNumber = session.get(SESSION.BRP_NUMBER) ||
         session.get(SESSION.URN_NUMBER) ||
         session.get(SESSION.PASSPORT_NUMBER) ||
         session.get(SESSION.OTHER_REFERENCE_NUMBER) ||
         notSupplied;
 
-    let uploadedFileLinks = (session.get(SESSION.IMAGES_UPLOADED) || [])
+    const uploadedFileLinks = (session.get(SESSION.IMAGES_UPLOADED) || [])
       .map(file => `[${file.name}](${file.generatedLink})`)
       .join('\n')
         || noneSupplied;

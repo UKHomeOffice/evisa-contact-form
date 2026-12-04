@@ -1,5 +1,4 @@
 'use strict';
-/* eslint-disable comma-dangle */
 
 // Biometric Residence Permit validator
 // BRP number format: RAXnnnnnn      (9 characters)
@@ -60,31 +59,31 @@ module.exports = {
       {
         value: 'opt-unique-ref',
         toggle: 'urn-number',
-        child: 'input-text',
+        child: 'input-text'
       },
       {
         value: 'opt-passport-number',
         toggle: 'passport-number',
-        child: 'input-text',
+        child: 'input-text'
       },
       {
         value: 'opt-other-ref',
         toggle: 'other-reference-number',
-        child: 'input-text',
+        child: 'input-text'
       },
       {
-        value: 'opt-none',
-      },
+        value: 'opt-none'
+      }
     ],
     validate: 'required',
     legend: {
-      className: 'visuallyhidden',
-    },
+      className: 'visuallyhidden'
+    }
   },
   'urn-number': {
     dependent: {
       field: 'reference-numbers-options',
-      value: 'opt-unique-ref',
+      value: 'opt-unique-ref'
     },
     labelClassName: 'visuallyhidden',
     validate: [
@@ -92,12 +91,12 @@ module.exports = {
       { type: 'minlength', arguments: [16] },
       { type: 'maxlength', arguments: [22] },
       URNValidator
-    ],
+    ]
   },
   'passport-number': {
     dependent: {
       field: 'reference-numbers-options',
-      value: 'opt-passport-number',
+      value: 'opt-passport-number'
     },
     labelClassName: 'visuallyhidden',
     validate: [
@@ -105,12 +104,12 @@ module.exports = {
       { type: 'minlength', arguments: [9] },
       { type: 'maxlength', arguments: [10] },
       PassportValidator
-    ],
+    ]
   },
   'other-reference-number': {
     dependent: {
       field: 'reference-numbers-options',
-      value: 'opt-other-ref',
+      value: 'opt-other-ref'
     },
     labelClassName: 'visuallyhidden',
     validate: [
@@ -118,7 +117,7 @@ module.exports = {
       'notUrl',
       { type: 'maxlength', arguments: 32 },
       invalidCharactersValidator
-    ],
+    ]
   },
 
   'full-name': {
@@ -127,7 +126,7 @@ module.exports = {
       'required',
       'notUrl',
       { type: 'maxlength', arguments: 250 },
-      invalidCharactersValidator,
+      invalidCharactersValidator
     ],
     labelClassName: 'govuk-label--s',
     className: ['govuk-input', 'govuk-!-width-two-thirds']
@@ -161,8 +160,8 @@ module.exports = {
   },
   'file-selector': {
     mixin: 'input-file',
-    labelClassName: 'visuallyhidden',
+    labelClassName: 'visuallyhidden'
   },
 
-  URNValidator: match => URNValidator.arguments.test(match),   // Exported for test access
+  URNValidator: match => URNValidator.arguments.test(match)   // Exported for test access
 };

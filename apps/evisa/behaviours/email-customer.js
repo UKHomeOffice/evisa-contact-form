@@ -1,6 +1,4 @@
 'use strict';
-/* eslint-disable prefer-const */
-// Send a confirmation email to the customer
 
 const Emailer = require('./emailer.js');
 const { SESSION } = require('../constants.js');
@@ -14,9 +12,9 @@ const emailCustomer = emailConfig => superclass => class EmailCustomer extends s
 
   async successHandler(req, res, next) {
     if (req.body['continue-button']) {
-      let emailAddress = req.sessionModel.get(SESSION.EMAIL_FIELD);
+      const emailAddress = req.sessionModel.get(SESSION.EMAIL_FIELD);
       if (emailAddress) {
-        let personalisation = this.getCustomerPersonalisation(req.sessionModel);
+        const personalisation = this.getCustomerPersonalisation(req.sessionModel);
         try {
           await this.emailer.sendCustomerEmail(emailAddress, personalisation);
         } catch (error) {

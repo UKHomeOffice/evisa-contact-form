@@ -1,5 +1,4 @@
 'use strict';
-/* eslint-disable prefer-const, max-len */
 
 const NotifyClient = require('notifications-node-client').NotifyClient;
 const logger = require('hof/lib/logger')({ env: process.env });
@@ -8,17 +7,17 @@ const { EMAIL } = require('../constants.js');
 module.exports = class Emailer {
   constructor(emailConfig) {
     // Configuration check
-    let requiredProperties = [
+    const requiredProperties = [
       'notifyApiKey',
       'caseworkerTemplateId',
       'caseworkerEmail',
-      'caseworkerEmailReplyToId',    // [Notify emailReplyToId](https://docs.notifications.service.gov.uk/node.html#emailreplytoid-optional)
+      'caseworkerEmailReplyToId',
       'customerTemplateId',
       'customerEmailReplyToId'
     ];
-    let missing = requiredProperties.filter(property => !emailConfig[property]);
+    const missing = requiredProperties.filter(property => !emailConfig[property]);
     if (missing.length > 0) {
-      let errorMsg = missing.map(property => `config.email ${property} is not defined`).join('\n');
+      const errorMsg = missing.map(property => `config.email ${property} is not defined`).join('\n');
       logger.error(errorMsg);
       throw new Error(errorMsg);
     }
@@ -48,7 +47,7 @@ module.exports = class Emailer {
   }
 
   async _sendEmail(templateId, emailAddress, personalisation, recipientType, emailReplyToId = undefined) {
-    let options = {
+    const options = {
       personalisation
     };
 
@@ -57,12 +56,12 @@ module.exports = class Emailer {
     }
 
     try {
-      let response = await this.notifyClient.sendEmail(templateId, emailAddress, options);
+      const response = await this.notifyClient.sendEmail(templateId, emailAddress, options);
       logger.info(`${recipientType} Email sent successfully: ${response?.data?.id || 'no id'}`);
     } catch (err) {
-      let errorDetails = JSON.stringify(err.response?.data || '');
-      let errorCode = err.code || '';
-      let errorMessage = `Failed to send Email: ${errorCode} - ${err.message}; Cause: ${errorDetails}`;
+      const errorDetails = JSON.stringify(err.response?.data || '');
+      const errorCode = err.code || '';
+      const errorMessage = `Failed to send Email: ${errorCode} - ${err.message}; Cause: ${errorDetails}`;
       logger.error(errorMessage);
       throw (err);
     }
