@@ -1,6 +1,9 @@
 'use strict';
 
-jest.mock('uuid');
+jest.mock('node:crypto', () => ({
+  ...jest.requireActual('node:crypto'),
+  randomUUID: jest.fn()
+}));
 jest.mock('hof/lib/logger');
 jest.mock('form-data');
 jest.mock('../../../config');
@@ -14,9 +17,8 @@ loggerFactory.mockReturnValue(mockLogger);
 
 const ImageUpload = require('../../../apps/evisa/models/image-upload');
 const FormData = require('form-data');
-const uuid = require('uuid');
+const { randomUUID } = require('node:crypto');
 const config = require('../../../config');
-const { describe } = require('node:test');
 
 describe('ImageUpload model functions', () => {
   let imageUpload;
@@ -24,7 +26,7 @@ describe('ImageUpload model functions', () => {
   beforeEach(() => {
     jest.clearAllMocks();
 
-    uuid.v4.mockReturnValue('test-uuid-12345');
+    randomUUID.mockReturnValue('test-uuid-12345');
 
     config.env = 'test';
     config.upload = {
@@ -53,7 +55,7 @@ describe('ImageUpload model functions', () => {
   describe('constructor', () => {
     it('should initialize with a unique ID', () => {
       const newImageUpload = new ImageUpload({});
-      expect(uuid.v4).toHaveBeenCalled();
+      expect(randomUUID).toHaveBeenCalled();
       expect(newImageUpload.get('id')).toBe('test-uuid-12345');
     });
   });

@@ -1,9 +1,8 @@
-/* eslint-disable node/no-deprecated-api, max-len, prefer-const */
 'use strict';
 
-const url = require('url');
+const url = require('node:url');
 const Model = require('hof').model;
-const uuid = require('uuid').v4;
+const { randomUUID } = require('node:crypto');
 const FormData = require('form-data');
 
 const config = require('../../../config');
@@ -12,7 +11,7 @@ const logger = require('hof/lib/logger')({ env: config.env });
 module.exports = class ImageUpload extends Model {
   constructor(...args) {
     super(...args);
-    this.set('id', uuid());
+    this.set('id', randomUUID());
   }
 
   save() {
@@ -59,8 +58,8 @@ module.exports = class ImageUpload extends Model {
     })
       .then(result => {
         try {
-          let s3Link = result.url.replace('/file/file/', '/file/');
-          let generatedLink = s3Link.replace('/file/', '/file/generate-link/').split('?')[0];
+          const s3Link = result.url.replace('/file/file/', '/file/');
+          const generatedLink = s3Link.replace('/file/', '/file/generate-link/').split('?')[0];
           this.set({ generatedLink });
           this.set({ s3Link });
           if (process.env.DEBUG) {
@@ -104,7 +103,7 @@ module.exports = class ImageUpload extends Model {
     try {
       const response = await this._request(tokenReq);
 
-      if (!response.data || !response.data.access_token) {
+      if (!response.data?.access_token) {
         const errorMsg = 'No access token in response';
         logger.error(errorMsg);
         throw new Error(errorMsg);
@@ -115,7 +114,8 @@ module.exports = class ImageUpload extends Model {
         bearer: response.data.access_token
       };
     } catch(err) {
-      const errorMsg = `Error occurred: ${err.message}, Cause: ${err.response.status} ${err.response.statusText}, Data: ${JSON.stringify(err.response.data)}`;
+      const errorMsg = `Error occurred: ${err.message}, Cause: ${err.response.status} ${err.response.statusText}, ` +
+        `Data: ${JSON.stringify(err.response.data)}`;
       logger.error(errorMsg);
       throw new Error(errorMsg);
     }

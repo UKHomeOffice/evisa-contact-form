@@ -1,5 +1,4 @@
 'use strict';
-/* eslint-disable comma-dangle, spaced-comment */
 
 const SaveImage = require('./behaviours/save-image');
 const RemoveImage = require('./behaviours/remove-image');
@@ -37,26 +36,26 @@ module.exports = {
             value: 'no'
           }
         }
-      ],
+      ]
     },
     '/reference-numbers': {
       fields: [
         'reference-numbers-options',
         'urn-number',
         'passport-number',
-        'other-reference-number',
+        'other-reference-number'
       ],
       next: '/your-details'
     },
     '/your-details': {
       behaviours: [],
       fields: ['full-name', 'email-field', 'contact-number', 'question-field'],
-      next: '/upload',
+      next: '/upload'
     },
     '/upload': {
       behaviours: [EmailCustomer, EmailCaseworker, SaveImage('file-selector'), RemoveImage],
       fields: ['file-selector'],
-      next: '/confirmation',
+      next: '/confirmation'
     },
     '/confirmation': {
       behaviours: [],
