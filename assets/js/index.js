@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const uploadStatusHandler = (status, errorType) => {
     const uploadGroup = document.getElementById('file-upload-group');
-    const uploadErrorMsgs = uploadGroup.querySelectorAll('.govuk-error-message');
+    const uploadErrorMsgs = uploadGroup?.querySelectorAll('.govuk-error-message');
     switch (status) {
       case 'ready':
         if (uploadGroup) {
