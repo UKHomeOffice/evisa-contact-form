@@ -72,6 +72,8 @@ spec:
               value: "3000"
             - name: CLAMAV_REST_URL
               value: https://clamav.virus-scan.svc.cluster.local/scan
+            - name: FILE_EXTENSION_WHITELIST
+              value: "doc,docx,pdf,rtf,txt,odt,jpeg,jpg,png"
             - name: AWS_ACCESS_KEY_ID
               valueFrom:
                 secretKeyRef:
