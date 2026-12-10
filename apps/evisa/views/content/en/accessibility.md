@@ -28,32 +28,12 @@ The Home Office is committed to making its website accessible, in accordance wit
 
 ## Compliance status
 
-This website is partially compliant with the [Web Content Accessibility Guidelines version 2.2](https://www.w3.org/TR/WCAG22/) AA standard, due to the non-compliances listed below.
-
-## Non-accessible content
-
-The content listed below is non-accessible for the following reasons.
-
-### Non-compliance with the accessibility regulations
-
-We are aware of and working to address the following issues. We will update this statement with timelines about when we will resolve them a month after this statement’s publication date.
-
-On the "Do you know your biometric residence permit number?' when tabbing to any of the options the initial focus moves to the text input. This means that when navigating between options with a keyboard, users will need to use either the up and down arrow keys or Tab and SHIFT + Tab to move between options and text inputs. This does not meet WCAG 2.4.3 - Focus Order.
-
-If you find an issue that we have yet to identify, please contact us using one of the routes described in the ‘Reporting accessibility problems with this website’ section of this statement.
-
-### Disproportionate burden
-
-At this time, we have not made any disproportionate burden claims.
-
-### Content that’s not within the scope of the accessibility regulations
-
-At this time, this service does not contain any content that is exempt from the regulations.
+This website is fully compliant with the [Web Content Accessibility Guidelines version 2.2](https://www.w3.org/TR/WCAG22/) AA standard.
 
 ## Preparation of this accessibility statement
 
-This statement was prepared on 17 September 2024. It was last reviewed on 02 September 2026.
+This statement was prepared on 17 September 2024. It was last reviewed on 08 December 2026.
 
-This website was last tested on 17 September 2024. The test was carried out internally by the Home Office.
+This website was last tested on 12 November 2026. The test was carried out internally by the Home Office.
 
 We tested the service based on a user’s ability to complete key journeys. All parts of the chosen journeys were tested, including documents. Journeys were chosen on a number of factors including usage statistics, risk assessments and subject matter.
