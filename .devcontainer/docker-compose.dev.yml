@@ -56,12 +56,25 @@ services:
 
   file-vault:
     env_file: devcontainer.env
-    image: quay.io/ukhomeofficedigital/file-vault:f4cd1ece1caddc3bfbc8f5db761c593fda79ef12
+    image: quay.io/ukhomeofficedigital/file-vault:3.3.0@sha256:c33b1ba7b1eabceb4dcc86bfa033af84811cbbc1627a076ec19845cc8a4aafd6
     networks:
       - evc-network
     hostname: hof-file-vault
     ports:
       - "3000:3000"
+
+  clamav-rest:
+    image: ajilaag/clamav-rest:0.5.3
+    networks:
+      - evc-network
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 9000"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    ports:
+      - "9000:9000"
 
 networks:
   evc-network:
@@ -70,3 +83,4 @@ networks:
 volumes:
   redis_data:
   redisinsight_data:
+
